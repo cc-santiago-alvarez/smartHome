@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard ESP32 - Control IoT</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🏠 Dashboard ESP32 IoT</h1>
+            <div class="status-indicator">
+                <div id="connection-status" class="status-dot disconnected"></div>
+                <span id="connection-text">Desconectado</span>
+            </div>
+        </header>
+
+        <main class="dashboard">
+            <!-- Panel de Sensores -->
+            <section class="sensors-panel">
+                <h2>📊 Sensores DHT11</h2>
+                
+                <div class="sensor-cards">
+                    <div class="sensor-card temperature">
+                        <div class="sensor-icon">🌡️</div>
+                        <div class="sensor-info">
+                            <h3>Temperatura</h3>
+                            <div class="sensor-value">
+                                <span id="temperature-value">--</span>
+                                <span class="unit">°C</span>
+                            </div>
+                            <div class="sensor-timestamp" id="temp-timestamp">Sin datos</div>
+                        </div>
+                    </div>
+
+                    <div class="sensor-card humidity">
+                        <div class="sensor-icon">💧</div>
+                        <div class="sensor-info">
+                            <h3>Humedad</h3>
+                            <div class="sensor-value">
+                                <span id="humidity-value">--</span>
+                                <span class="unit">%</span>
+                            </div>
+                            <div class="sensor-timestamp" id="humidity-timestamp">Sin datos</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gráfico de datos históricos -->
+                <div class="chart-container">
+                    <canvas id="sensorChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Panel de Control de LEDs -->
+            <section class="leds-panel">
+                <h2>💡 Control de LEDs</h2>
+                
+                <div class="led-controls">
+                    <div class="led-control" data-led="led1">
+                        <div class="led-indicator">
+                            <div class="led-light" id="led1-light"></div>
+                        </div>
+                        <div class="led-info">
+                            <h3>LED 1</h3>
+                            <button class="led-button" id="led1-btn" onclick="toggleLed('led1')">
+                                <span id="led1-text">OFF</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="led-control" data-led="led2">
+                        <div class="led-indicator">
+                            <div class="led-light" id="led2-light"></div>
+                        </div>
+                        <div class="led-info">
+                            <h3>LED 2</h3>
+                            <button class="led-button" id="led2-btn" onclick="toggleLed('led2')">
+                                <span id="led2-text">OFF</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="led-control" data-led="led3">
+                        <div class="led-indicator">
+                            <div class="led-light" id="led3-light"></div>
+                        </div>
+                        <div class="led-info">
+                            <h3>LED 3</h3>
+                            <button class="led-button" id="led3-btn" onclick="toggleLed('led3')">
+                                <span id="led3-text">OFF</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Control maestro -->
+                <div class="master-controls">
+                    <button class="master-btn all-on" onclick="controlAllLeds('ON')">
+                        🔆 Encender Todos
+                    </button>
+                    <button class="master-btn all-off" onclick="controlAllLeds('OFF')">
+                        🔅 Apagar Todos
+                    </button>
+                </div>
+            </section>
+
+            <!-- Panel de Historial -->
+            <section class="history-panel">
+                <h2>📅 Historial por Fecha</h2>
+                
+                <div class="date-search">
+                    <input type="date" id="search-date" />
+                    <button onclick="searchByDate()" class="search-btn">Buscar</button>
+                </div>
+
+                <div class="history-results" id="history-results">
+                    <p>Selecciona una fecha para ver el historial</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer con información del sistema -->
+        <footer class="footer">
+            <div class="system-info">
+                <span id="last-update">Última actualización: --</span>
+                <span id="data-count">Registros: --</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
